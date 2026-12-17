@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">MotionCursor</string>
+    <string name="accessibility_service_description">
+    Controls a floating cursor using phone movement and hardware buttons.
+</string>
+    <string name="title_activity_help">HelpActivity</string>
+</resources>

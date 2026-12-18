@@ -1,7 +1,8 @@
 <resources>
     <string name="app_name">MotionCursor</string>
     <string name="accessibility_service_description">
-    Controls a floating cursor using phone movement and hardware buttons.
+    Uses the Accessibility Service to display a floating motion cursor and intercept the Volume Down button to perform clicks, swipes, and radial menu actions
+        We do not automate or control your device on their own. Everything happens manually based on your tilt and button input
 </string>
     <string name="title_activity_help">HelpActivity</string>
 </resources>

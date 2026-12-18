@@ -71,7 +71,6 @@ class MotionCrusorAccessibilityService : AccessibilityService() , SensorEventLis
             cursorManager.hideRadialMenu()
             radialMenuOpen = false
 
-            android.util.Log.d("MotionCursor", "Radial menu closed")
 
         } else if (cursorHidden) {
 
@@ -91,7 +90,6 @@ class MotionCrusorAccessibilityService : AccessibilityService() , SensorEventLis
 
             updateCursor()
 
-            android.util.Log.d("MotionCursor", "Cursor restored")
 
         } else {
 
@@ -171,7 +169,6 @@ class MotionCrusorAccessibilityService : AccessibilityService() , SensorEventLis
                 SensorManager.SENSOR_DELAY_GAME
             )
 
-            android.util.Log.d("MotionCursor", "Sensor registered: $registered")
         } ?: run {
             android.util.Log.e("MotionCursor", "Rotation vector sensor not found")
         }
@@ -205,13 +202,9 @@ class MotionCrusorAccessibilityService : AccessibilityService() , SensorEventLis
 
         if (event == null || cursorHidden == true) return
 
-        android.util.Log.d("MotionCursor", "Sensor event received")
         if (event.sensor.type != Sensor.TYPE_GAME_ROTATION_VECTOR && event.sensor.type != Sensor.TYPE_ROTATION_VECTOR ) return
 
-        android.util.Log.d(
-            "MotionCrusor",
-            "Sensor: ${event.sensor.name}, Type: ${event.sensor.type}, Values: ${event.values.joinToString()}"
-        )
+
         UserSavedSettings.init(this)
         // ---- CRASH FIX ----
         // Some devices return 5 values, but getRotationMatrixFromVector only accepts 3 or 4
@@ -237,10 +230,7 @@ class MotionCrusorAccessibilityService : AccessibilityService() , SensorEventLis
 
         currentAngleX = angleX
         currentAngleY = angleY
-        android.util.Log.d(
-            "MotionCrusor",
-            "Angles: X=$angleX, Y=$angleY"
-        )
+
 
         if (neutralAngleX == null || neutralAngelY == null){
             neutralAngleX = angleX
@@ -250,10 +240,7 @@ class MotionCrusorAccessibilityService : AccessibilityService() , SensorEventLis
         val deltaX = wrapAngle(angleX - neutralAngleX!!)
         val deltaY = wrapAngle(angleY - neutralAngelY!!)
 
-        android.util.Log.d(
-            "MotionCrusor",
-            "Delta: X=$deltaX, Y=$deltaY"
-        )
+
 
         val targetX = normalizeAngle(deltaX)
         val targetY = -normalizeAngle(deltaY)
@@ -371,17 +358,11 @@ class MotionCrusorAccessibilityService : AccessibilityService() , SensorEventLis
 
                             scrollModeEnabled = false
 
-                            android.util.Log.d(
-                                "MotionCursor",
-                                "Scroll Mode Disabled"
-                            )
+
 
                         } else if (radialMenuOpen) {
 
-                            android.util.Log.d(
-                                "MotionCursor",
-                                "Selected option: $selectedOptionIndex"
-                            )
+
 
                             executeSelectedOption()
 
@@ -422,10 +403,7 @@ class MotionCrusorAccessibilityService : AccessibilityService() , SensorEventLis
 
             override fun onCompleted(gestureDescription: GestureDescription?) {
                 super.onCompleted(gestureDescription)
-                android.util.Log.d(
-                    "MotionCrusorClick",
-                    "Click completed at X=$clickX, Y=$clickY"
-                )
+
             }
 
             override fun onCancelled(gestureDescription: GestureDescription?) {
@@ -435,15 +413,7 @@ class MotionCrusorAccessibilityService : AccessibilityService() , SensorEventLis
         },null)
     }
 
-//    private fun getStatusBarHeight():Int{
-//        val resourecsId = resources.getIdentifier("status_bar_height","dimen","android")
-//
-//        return if (resourecsId>0){
-//            resources.getDimensionPixelSize(resourecsId)
-//        }else{
-//            0
-//        }
-//    }
+
     private fun updateRadialSelection() {
 
     // Calculate tilt movement relative to menu opening position
@@ -469,10 +439,7 @@ class MotionCrusorAccessibilityService : AccessibilityService() , SensorEventLis
 
         cursorManager.highlightRadialOption(index)
 
-        android.util.Log.d(
-            "MotionCursor",
-            "Highlighted option index: $index"
-        )
+
         }
     }
 
@@ -528,10 +495,8 @@ class MotionCrusorAccessibilityService : AccessibilityService() , SensorEventLis
 
                 updateCursor()
 
-                android.util.Log.d(
-                    "MotionCursor",
-                    "Cursor recalibrated to current phone orientation"
-                )
+
+
             }
 
             5 -> {
@@ -553,17 +518,11 @@ class MotionCrusorAccessibilityService : AccessibilityService() , SensorEventLis
             8 -> {
                 scrollModeEnabled = !scrollModeEnabled
 
-                android.util.Log.d(
-                    "MotionCursor",
-                    "Scroll Mode: $scrollModeEnabled"
-                )
+
             }
         }
 
-        android.util.Log.d(
-            "MotionCursor",
-            "Executed option: $selectedOptionIndex"
-        )
+
     }
 
     private fun performScrollGesture(scrollUp: Boolean) {

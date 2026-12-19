@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MotionCursor</title>
+  <style>
+    :root {
+      --orange: #ef6c00;
+      --black: #111111;
+      --white: #ffffff;
+      --surface: #faf6f0;
+      --card-bg: #ffffff;
+      --muted: #444444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background-color: var(--surface);
+      color: var(--black);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .header {
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--orange);
+      color: var(--black);
+      border: 2px solid var(--black);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 6px;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 2px solid var(--black);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 0 var(--black);
+    }
+
+    .card.highlight {
+      background-color: #fff3e6;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background-color: var(--orange);
+      border: 1.5px solid var(--black);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background-color: var(--surface);
+      border: 1px solid #d6cfc5;
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+
+    a {
+      color: #b44d00;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <span class="badge">Privacy // Policy</span>
+      <h1>MotionCursor Privacy Policy</h1>
+      <p class="meta">
+        App: <strong>MotionCursor</strong> (<code>india.hack.in.motioncursor</code>) &bull;
+        Effective Date: <strong>December 18, 2026</strong>
+      </p>
+    </header>
+
+    <section class="card highlight">
+      <h2>Summary</h2>
+      <p>
+        <strong>MotionCursor does not collect, store on external servers, sell, or share any personal or sensitive user data.</strong>
+        The app works completely offline, requests no internet permission, and contains no analytics, advertisements, or third-party tracking SDKs.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Data Collection &amp; Network Access</h2>
+      <p>
+        MotionCursor does <strong>not</strong> declare the Android <code>INTERNET</code> permission.
+        Because the app has no network capability and no backend servers, no personal information, usage telemetry, crash logs, or device identifiers ever leave your device.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Android AccessibilityService Disclosure</h2>
+      <p>
+        MotionCursor uses the Android <code>AccessibilityService</code> API solely to enable hands-free, one-handed cursor control for users who want an alternative to direct touch input:
+      </p>
+      <ul>
+        <li><strong>Floating Overlay:</strong> Displays the on-screen motion cursor and 9-slice radial action menu using <code>TYPE_ACCESSIBILITY_OVERLAY</code>.</li>
+        <li><strong>Hardware Key Filtering:</strong> Intercepts <strong>Volume Down</strong> button presses (when the cursor is active) to perform user-initiated clicks, open/close the radial menu, or exit scroll mode.</li>
+        <li><strong>User-Triggered Gestures &amp; Navigation:</strong> Dispatches taps, swipes, scroll gestures, and standard system actions (Home, Back, Recents, Notifications) only when explicitly triggered by your physical tilt and button input.</li>
+        <li><strong>No Screen Reading or Recording:</strong> MotionCursor sets <code>android:canRetrieveWindowContent="false"</code>. It cannot and does not read screen text, passwords, messages, or app UI contents, and it never records your screen.</li>
+        <li><strong>Manual Control Only:</strong> The app never automates actions on its own without your direct physical input.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Motion Sensors</h2>
+      <p>
+        MotionCursor reads Android's rotation sensor (<code>TYPE_GAME_ROTATION_VECTOR</code> with fallback to <code>TYPE_ROTATION_VECTOR</code>) in real time to translate device tilt into cursor coordinates. Sensor readings are processed purely in device memory and are never recorded, persisted, or transmitted.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>4. Local On-Device Storage</h2>
+      <p>
+        Only your local calibration and visibility preferences are stored on your device via Android <code>SharedPreferences</code>:
+      </p>
+      <ul>
+        <li>Cursor speed (<code>speed</code>)</li>
+        <li>Tilt smoothing factor (<code>smooth</code>)</li>
+        <li>Cursor size in dp (<code>cursor_size</code>)</li>
+        <li>Cursor hidden state (<code>cursor_hidden</code>)</li>
+      </ul>
+      <p>
+        This data remains strictly on your device and is deleted automatically if you clear the app's storage or uninstall MotionCursor.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>5. Children's Privacy</h2>
+      <p>
+        MotionCursor does not collect personal information from any user, including children under the age of 13 (or the applicable age in your jurisdiction).
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Open Source &amp; Policy Updates</h2>
+      <p>
+        MotionCursor is open source so anyone can inspect and verify how permissions and sensors are used:
+        <a href="https://github.com/DeveloperNaveen369/MotionCursor" target="_blank" rel="noopener noreferrer">
+          github.com/DeveloperNaveen369/MotionCursor
+        </a>.
+      </p>
+      <p>
+        If this Privacy Policy is updated in the future, the updated version will be published on this page with a revised effective date.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Contact</h2>
+      <p>
+        If you have questions or concerns about this Privacy Policy or MotionCursor, please contact the developer:
+      </p>
+      <ul>
+        <li>Email: <a href="mailto:india.hack.in.owner">india.hack.in.owner@gmail.com</a></li>
+        <li>GitHub: <a href="https://github.com/DeveloperNaveen369/MotionCursor/issues" target="_blank" rel="noopener noreferrer">github.com/DeveloperNaveen369/MotionCursor/issues</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      MotionCursor &bull; Open Source Android Accessibility Utility
+    </footer>
+  </main>
+</body>
+</html>

@@ -3,8 +3,7 @@ package india.hack.`in`.motioncursor
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.content.Context
-import android.crypto.hpke.Sender
-import android.gesture.GestureStroke
+
 import android.graphics.Path
 import android.graphics.Point
 import android.hardware.Sensor

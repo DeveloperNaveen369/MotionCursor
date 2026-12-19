@@ -2,7 +2,6 @@ package india.hack.`in`.motioncursor
 
 import android.content.Context
 import android.content.SharedPreferences
-import androidx.core.flagging.Flags
 
 object UserSavedSettings {
 

@@ -4,7 +4,6 @@ package india.hack.`in`.motioncursor
 
 import android.accessibilityservice.AccessibilityService
 
-import android.content.Context
 
 import android.graphics.Canvas
 
